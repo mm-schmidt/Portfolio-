@@ -528,8 +528,7 @@
       }
 
       .gallery-item figcaption {
-        margin-top: 10px;
-        font-size: 0.95rem;
+        display: none;
       }
 
       .lightbox {
@@ -1634,7 +1633,7 @@
         const title = artworkTitle(artwork);
         artworkViewerImage.src = artwork.currentSrc || artwork.src;
         artworkViewerImage.alt = artwork.alt;
-        artworkViewerCaption.textContent = `${title} — ${activeArtwork + 1} of ${artworkImages.length}`;
+        artworkViewerCaption.textContent = title;
       }
 
       function openArtwork(index) {
