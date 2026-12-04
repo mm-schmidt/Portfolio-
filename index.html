@@ -83,13 +83,18 @@
       .header-logo img,
       .menu-logo img {
         display: block;
-        width: 100%;
+        width: 120%;
         height: auto;
-        filter: invert(1);
+        margin-left: -10%;
       }
 
-      body[data-theme="light"] .header-logo img {
-        filter: none;
+      .header-logo .logo-on-light,
+      body[data-theme="light"] .header-logo .logo-on-dark {
+        display: none;
+      }
+
+      body[data-theme="light"] .header-logo .logo-on-light {
+        display: block;
       }
 
       .menu-toggle {
@@ -504,6 +509,114 @@
         object-fit: cover;
       }
 
+      .gallery-grid img {
+        cursor: zoom-in;
+        transition: filter 180ms ease;
+      }
+
+      .gallery-grid img:hover {
+        filter: brightness(0.82);
+      }
+
+      .gallery-grid img:focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 4px;
+      }
+
+      .gallery-item {
+        margin: 0;
+      }
+
+      .gallery-item figcaption {
+        margin-top: 10px;
+        font-size: 0.95rem;
+      }
+
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 72px 24px 24px;
+        border: 0;
+        background: rgba(8, 8, 8, 0.88);
+        color: #fff;
+      }
+
+      .lightbox[open] {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr) 56px;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .lightbox::backdrop {
+        background: rgba(8, 8, 8, 0.3);
+      }
+
+      .lightbox-figure {
+        display: flex;
+        min-width: 0;
+        min-height: 0;
+        height: 100%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+      }
+
+      .lightbox-image {
+        display: block;
+        max-width: 100%;
+        max-height: calc(100dvh - 142px);
+        object-fit: contain;
+      }
+
+      .lightbox-figure figcaption {
+        margin-top: 14px;
+        color: #ddd;
+        font-size: 0.95rem;
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 16px;
+        right: 24px;
+        padding: 4px 10px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font-size: 2rem;
+        line-height: 1;
+      }
+
+      .lightbox-arrow {
+        display: grid;
+        width: 54px;
+        height: 54px;
+        place-items: center;
+        padding: 0;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1.8rem;
+        transition:
+          background 160ms ease,
+          color 160ms ease;
+      }
+
+      .lightbox-arrow:hover,
+      .lightbox-arrow:focus-visible {
+        background: #fff;
+        color: #080808;
+      }
+
       .about-layout {
         display: grid;
         gap: 112px;
@@ -909,6 +1022,30 @@
           gap: 12px;
         }
 
+        .lightbox {
+          padding: 64px 10px 20px;
+        }
+
+        .lightbox[open] {
+          grid-template-columns: 40px minmax(0, 1fr) 40px;
+          gap: 8px;
+        }
+
+        .lightbox-arrow {
+          width: 38px;
+          height: 38px;
+          font-size: 1.35rem;
+        }
+
+        .lightbox-close {
+          top: 12px;
+          right: 12px;
+        }
+
+        .lightbox-image {
+          max-height: calc(100dvh - 126px);
+        }
+
         .inner-page h2 {
           margin-top: 64px;
         }
@@ -987,7 +1124,13 @@
     <header class="site-header">
       <a class="header-logo" href="#home" aria-label="Morgen Schmidt home">
         <img
-          src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/19ac4a74-6128-4df7-a762-802181262ded/Site-Logo.png?format=500w"
+          class="logo-on-dark"
+          src="assets/m-logo-white.png"
+          alt=""
+        />
+        <img
+          class="logo-on-light"
+          src="assets/m-logo-black.png"
           alt=""
         />
       </a>
@@ -1008,7 +1151,7 @@
       <div class="menu-overlay-header">
         <a class="menu-logo" href="#home" aria-label="Morgen Schmidt home">
           <img
-            src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/19ac4a74-6128-4df7-a762-802181262ded/Site-Logo.png?format=500w"
+            src="assets/m-logo-white.png"
             alt=""
           />
         </a>
@@ -1142,20 +1285,62 @@
       <section class="page-view inner-page" data-view="gallery" hidden>
         <h1>Welcome to my gallery</h1>
         <div class="gallery-grid">
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/9ddb4c26-17c8-4eb8-9469-3225934437a5/AED94448-680D-4297-B2B6-D17BD2CB8C4D-6065-0000117417E98FFA.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/382481c4-c72f-45e1-8e82-90dd48897d2d/47D7650E-3BAE-4104-84E3-A932C00CAB39-537-000001166F137B45.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/9b4f128f-361f-4b3f-9a5c-96da7c2bbfbe/IMG_0038.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/b7ab2ee3-7e77-4e0b-8e9c-e23f86f4ec08/392EFD53-96EA-4A58-8B16-DA46984A3969-537-0000011684566861.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/8c5d189b-21fe-4a79-8671-64c2bd20b4b0/IMG_3089.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/2bc11d40-ee3c-454e-8c1c-8b89ab9f71d1/0AF54D67-67DF-4873-BCC0-EECAEA922B8C-537-00000116788F3479.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/1d66d383-de99-45ca-95f2-796d6a28b9ad/C45A94FC-49A4-4CBE-BE5F-3C1A72D188E9-6161-000011C148D5EED8.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/0ec05b07-1188-4465-a5b3-8309ec96fba3/9041171C-CF31-4D2E-9002-1CE36CACF0F9-537-00000116A31E733E.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/49fd66b2-92bd-42b1-a20e-a059247202af/IMG_8965.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/aa7a76ed-3831-4989-a110-13c746c988fc/11FCD9D9-D59C-4BEE-828C-D4EB098409E3-537-000001168E3BF68D.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/8c04e2ba-46cb-4bbe-acc5-a97ccd6181fc/IMG_9389.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/d1cf7097-ac2a-474b-bc48-15c3512d2e5f/IMG_9683.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/e192983e-5b35-4654-b7da-faa7bb62817a/IMG_0043.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/4a19d627-c7cb-4469-963f-800d02f496ce/B731A85D-EF69-48FA-A4BF-993A7EC86EA3-537-00000116A806DA19.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/9ddb4c26-17c8-4eb8-9469-3225934437a5/AED94448-680D-4297-B2B6-D17BD2CB8C4D-6065-0000117417E98FFA.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 1</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/382481c4-c72f-45e1-8e82-90dd48897d2d/47D7650E-3BAE-4104-84E3-A932C00CAB39-537-000001166F137B45.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 2</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/9b4f128f-361f-4b3f-9a5c-96da7c2bbfbe/IMG_0038.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 3</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/b7ab2ee3-7e77-4e0b-8e9c-e23f86f4ec08/392EFD53-96EA-4A58-8B16-DA46984A3969-537-0000011684566861.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 4</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/8c5d189b-21fe-4a79-8671-64c2bd20b4b0/IMG_3089.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 5</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/2bc11d40-ee3c-454e-8c1c-8b89ab9f71d1/0AF54D67-67DF-4873-BCC0-EECAEA922B8C-537-00000116788F3479.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 6</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/1d66d383-de99-45ca-95f2-796d6a28b9ad/C45A94FC-49A4-4CBE-BE5F-3C1A72D188E9-6161-000011C148D5EED8.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 7</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/0ec05b07-1188-4465-a5b3-8309ec96fba3/9041171C-CF31-4D2E-9002-1CE36CACF0F9-537-00000116A31E733E.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 8</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/49fd66b2-92bd-42b1-a20e-a059247202af/IMG_8965.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 9</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/aa7a76ed-3831-4989-a110-13c746c988fc/11FCD9D9-D59C-4BEE-828C-D4EB098409E3-537-000001168E3BF68D.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 10</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/8c04e2ba-46cb-4bbe-acc5-a97ccd6181fc/IMG_9389.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 11</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/d1cf7097-ac2a-474b-bc48-15c3512d2e5f/IMG_9683.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 12</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/e192983e-5b35-4654-b7da-faa7bb62817a/IMG_0043.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 13</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/4a19d627-c7cb-4469-963f-800d02f496ce/B731A85D-EF69-48FA-A4BF-993A7EC86EA3-537-00000116A806DA19.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 14</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -1384,6 +1569,32 @@
       </div>
     </footer>
 
+    <dialog class="lightbox" aria-label="Artwork viewer">
+      <button class="lightbox-close" type="button" aria-label="Close artwork">
+        &times;
+      </button>
+      <button
+        class="lightbox-arrow"
+        type="button"
+        data-lightbox-direction="-1"
+        aria-label="Previous artwork"
+      >
+        &larr;
+      </button>
+      <figure class="lightbox-figure">
+        <img class="lightbox-image" alt="" />
+        <figcaption class="lightbox-caption" aria-live="polite"></figcaption>
+      </figure>
+      <button
+        class="lightbox-arrow"
+        type="button"
+        data-lightbox-direction="1"
+        aria-label="Next artwork"
+      >
+        &rarr;
+      </button>
+    </dialog>
+
     <script>
       const menu = document.querySelector(".menu-overlay");
       const menuToggle = document.querySelector(".menu-toggle");
@@ -1391,6 +1602,14 @@
       const views = document.querySelectorAll(".page-view");
       const projectTrack = document.querySelector(".project-track");
       const carouselButtons = document.querySelectorAll("[data-direction]");
+      const artworkImages = Array.from(document.querySelectorAll(".gallery-grid img"));
+      const artworkViewer = document.querySelector(".lightbox");
+      const artworkViewerImage = artworkViewer.querySelector(".lightbox-image");
+      const artworkViewerCaption = artworkViewer.querySelector(".lightbox-caption");
+      const artworkViewerClose = artworkViewer.querySelector(".lightbox-close");
+      const artworkViewerArrows = artworkViewer.querySelectorAll(
+        "[data-lightbox-direction]",
+      );
       const routeTitles = {
         home: "Morgen Schmidt",
         work: "Work — Morgen Schmidt",
@@ -1402,6 +1621,55 @@
         "bottle-opener": "Bottle Opener — Morgen Schmidt",
       };
       let activeSlide = 0;
+      let activeArtwork = 0;
+      let artworkReturnFocus;
+
+      function artworkTitle(image) {
+        return image.closest(".gallery-item").querySelector("figcaption").textContent.trim();
+      }
+
+      function showArtwork(index) {
+        activeArtwork = (index + artworkImages.length) % artworkImages.length;
+        const artwork = artworkImages[activeArtwork];
+        const title = artworkTitle(artwork);
+        artworkViewerImage.src = artwork.currentSrc || artwork.src;
+        artworkViewerImage.alt = artwork.alt;
+        artworkViewerCaption.textContent = `${title} — ${activeArtwork + 1} of ${artworkImages.length}`;
+      }
+
+      function openArtwork(index) {
+        artworkReturnFocus = artworkImages[index];
+        showArtwork(index);
+        artworkViewer.showModal();
+        artworkViewerClose.focus();
+      }
+
+      artworkImages.forEach((image, index) => {
+        image.tabIndex = 0;
+        image.setAttribute("role", "button");
+        image.setAttribute("aria-label", `View ${artworkTitle(image)} enlarged`);
+        image.addEventListener("click", () => openArtwork(index));
+        image.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openArtwork(index);
+          }
+        });
+      });
+
+      artworkViewerArrows.forEach((button) => {
+        button.addEventListener("click", () => {
+          showArtwork(activeArtwork + Number(button.dataset.lightboxDirection));
+        });
+      });
+
+      artworkViewerClose.addEventListener("click", () => artworkViewer.close());
+      artworkViewer.addEventListener("click", (event) => {
+        if (event.target === artworkViewer) artworkViewer.close();
+      });
+      artworkViewer.addEventListener("close", () => {
+        artworkReturnFocus?.focus();
+      });
 
       function currentView() {
         const route = window.location.hash.slice(1);
@@ -1436,7 +1704,19 @@
       });
 
       document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && artworkViewer.open) {
+          event.preventDefault();
+          artworkViewer.close();
+        }
         if (event.key === "Escape" && !menu.hidden) setMenuOpen(false);
+        if (artworkViewer.open && event.key === "ArrowLeft") {
+          event.preventDefault();
+          showArtwork(activeArtwork - 1);
+        }
+        if (artworkViewer.open && event.key === "ArrowRight") {
+          event.preventDefault();
+          showArtwork(activeArtwork + 1);
+        }
       });
 
       function moveCarousel(direction) {
