@@ -62,7 +62,7 @@
         top: 0;
         z-index: 20;
         display: flex;
-        height: clamp(82px, 10.3vw, 164px);
+        height: clamp(82px, 6.7vw, 120px);
         align-items: center;
         justify-content: space-between;
         padding: 0 6.7vw;
@@ -83,13 +83,18 @@
       .header-logo img,
       .menu-logo img {
         display: block;
-        width: 100%;
+        width: 120%;
         height: auto;
-        filter: invert(1);
+        margin-left: -10%;
       }
 
-      body[data-theme="light"] .header-logo img {
-        filter: none;
+      .header-logo .logo-on-light,
+      body[data-theme="light"] .header-logo .logo-on-dark {
+        display: none;
+      }
+
+      body[data-theme="light"] .header-logo .logo-on-light {
+        display: block;
       }
 
       .menu-toggle {
@@ -202,32 +207,39 @@
       }
 
       .hero {
+        position: relative;
         display: grid;
-        min-height: calc(100svh - clamp(82px, 10.3vw, 164px));
+        min-height: calc(100svh - clamp(82px, 6.7vw, 120px));
         grid-template-columns: 46% 54%;
-        padding: 0 var(--page-gutter);
+        padding: 0 var(--page-gutter) 55px;
         overflow: hidden;
       }
 
       .hero-copy {
         position: relative;
         z-index: 2;
-        padding-top: clamp(64px, 10.8vw, 86px);
+        padding-top: clamp(44px, 3.5vw, 70px);
       }
 
       .hero-intro {
         margin: 0;
         color: #ccc;
-        font-size: clamp(1.25rem, 2.7vw, 2.65rem);
+        font-size: clamp(1.25rem, 2vw, 2.65rem);
         font-weight: 300;
+        line-height: 1.3;
       }
 
       .hero-name {
         position: absolute;
-        top: clamp(130px, 17vw, 160px);
+        top: clamp(116px, 9.2vw, 160px);
         left: 0;
-        width: min(430px, 54vw);
+        width: min(950px, 50vw);
         pointer-events: none;
+      }
+
+      .hero-name img + img {
+        width: 108%;
+        margin-top: 6px;
       }
 
       .hero-name img,
@@ -239,22 +251,22 @@
 
       .hero-tagline {
         max-width: 500px;
-        margin: clamp(200px, 27vw, 320px) 0 0;
+        margin: clamp(240px, 27vw, 345px) 0 0;
         color: #ccc;
-        font-size: clamp(1.4rem, 2.65vw, 2.65rem);
+        font-size: clamp(1.4rem, 2vw, 2.65rem);
         font-weight: 300;
-        line-height: 1.28;
+        line-height: 1.3;
       }
 
       .outline-link {
         display: flex;
-        width: clamp(124px, 16vw, 200px);
+        width: clamp(124px, 15.3vw, 200px);
         min-height: 42px;
         align-items: center;
         justify-content: center;
-        margin-top: 20px;
+        margin-top: 3.9vw;
         border: 3px solid var(--white);
-        font-size: clamp(1rem, 2vw, 2rem);
+        font-size: clamp(1rem, 1.4vw, 2rem);
         line-height: 1.15;
         text-align: center;
         text-decoration: none;
@@ -272,9 +284,9 @@
       .hero-portrait {
         align-self: start;
         width: 100%;
-        height: min(1000px, calc(100svh - 120px));
+        height: min(1000px, calc(100svh - 115px));
         min-height: 620px;
-        margin-top: clamp(92px, 11.6vw, 120px);
+        margin-top: clamp(50px, 4vw, 80px);
         object-fit: cover;
         object-position: center 38%;
         filter: grayscale(1);
@@ -300,7 +312,7 @@
       }
 
       .carousel-controls {
-        display: flex;
+        display: none;
         gap: 10px;
       }
 
@@ -330,7 +342,7 @@
 
       .project-track {
         display: flex;
-        width: 150%;
+        width: 100%;
         gap: 0;
         transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
       }
@@ -349,12 +361,41 @@
         aspect-ratio: 1.315;
         object-fit: cover;
         background: #ddd;
-        transition: filter 240ms ease;
+        transition:
+          filter 240ms ease,
+          opacity 240ms ease;
       }
 
-      .project-card:hover img,
-      .project-card:focus-visible img {
-        filter: brightness(0.86);
+      .recent-work .project-card {
+        position: relative;
+      }
+
+      .recent-work .project-card img {
+        aspect-ratio: 1;
+      }
+
+      .recent-work .project-card h3 {
+        position: absolute;
+        inset: 0 7.8% 0 0;
+        width: auto;
+        min-height: 0;
+        place-items: center;
+        margin: 0;
+        padding: 18px;
+        background: rgb(0 0 0 / 65%);
+        opacity: 0;
+        transition: opacity 180ms ease;
+      }
+
+      .recent-work .project-card:hover img,
+      .recent-work .project-card:focus-visible img {
+        filter: none;
+        opacity: 0.45;
+      }
+
+      .recent-work .project-card:hover h3,
+      .recent-work .project-card:focus-visible h3 {
+        opacity: 1;
       }
 
       .project-card h3 {
@@ -372,9 +413,9 @@
         transition: background 160ms ease;
       }
 
-      .project-card:hover h3,
-      .project-card:focus-visible h3 {
-        background: #333;
+      .project-card:hover img,
+      .project-card:focus-visible img {
+        filter: brightness(0.86);
       }
 
       .site-footer {
@@ -451,11 +492,12 @@
 
       .work-grid {
         display: grid;
-        grid-template-columns: 1fr;
-        gap: 48px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2.6%;
       }
 
       .work-grid .project-card {
+        position: relative;
         padding: 0;
       }
 
@@ -464,15 +506,33 @@
       }
 
       .work-grid .project-card h3 {
-        width: 100%;
+        position: absolute;
+        inset: 0;
+        display: grid;
+        width: auto;
         min-height: 0;
-        margin: 18px 0 0;
-        padding: 0;
-        background: transparent;
-        color: var(--ink);
-        font-size: clamp(1.7rem, 3vw, 2.8rem);
-        font-weight: 600;
-        text-align: left;
+        place-items: center;
+        margin: 0;
+        padding: 18px;
+        background: rgb(0 0 0 / 65%);
+        color: var(--white);
+        font-size: clamp(1.1rem, 1.6vw, 1.55rem);
+        font-weight: 300;
+        text-align: center;
+        text-transform: uppercase;
+        opacity: 0;
+        transition: opacity 180ms ease;
+      }
+
+      .work-grid .project-card:hover img,
+      .work-grid .project-card:focus-visible img {
+        filter: none;
+        opacity: 0.45;
+      }
+
+      .work-grid .project-card:hover h3,
+      .work-grid .project-card:focus-visible h3 {
+        opacity: 1;
       }
 
       .inner-page h2 {
@@ -495,6 +555,113 @@
         width: 100%;
         aspect-ratio: 0.9;
         object-fit: cover;
+      }
+
+      .gallery-grid img {
+        cursor: zoom-in;
+        transition: filter 180ms ease;
+      }
+
+      .gallery-grid img:hover {
+        filter: brightness(0.82);
+      }
+
+      .gallery-grid img:focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 4px;
+      }
+
+      .gallery-item {
+        margin: 0;
+      }
+
+      .gallery-item figcaption {
+        display: none;
+      }
+
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 72px 24px 24px;
+        border: 0;
+        background: rgba(8, 8, 8, 0.88);
+        color: #fff;
+      }
+
+      .lightbox[open] {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr) 56px;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .lightbox::backdrop {
+        background: rgba(8, 8, 8, 0.3);
+      }
+
+      .lightbox-figure {
+        display: flex;
+        min-width: 0;
+        min-height: 0;
+        height: 100%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+      }
+
+      .lightbox-image {
+        display: block;
+        max-width: 100%;
+        max-height: calc(100dvh - 142px);
+        object-fit: contain;
+      }
+
+      .lightbox-figure figcaption {
+        margin-top: 14px;
+        color: #ddd;
+        font-size: 0.95rem;
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 16px;
+        right: 24px;
+        padding: 4px 10px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font-size: 2rem;
+        line-height: 1;
+      }
+
+      .lightbox-arrow {
+        display: grid;
+        width: 54px;
+        height: 54px;
+        place-items: center;
+        padding: 0;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font-size: 1.8rem;
+        transition:
+          background 160ms ease,
+          color 160ms ease;
+      }
+
+      .lightbox-arrow:hover,
+      .lightbox-arrow:focus-visible {
+        background: #fff;
+        color: #080808;
       }
 
       .about-layout {
@@ -742,7 +909,7 @@
 
         .site-header,
         .menu-overlay-header {
-          height: 52px;
+          height: clamp(72px, 21.35vw, 88px);
         }
 
         .header-logo,
@@ -776,45 +943,64 @@
         }
 
         .hero {
-          min-height: unset;
-          grid-template-columns: 1fr;
-          padding-top: 30px;
+          display: block;
+          min-height: 163vw;
+          padding: 0 var(--page-gutter);
         }
 
         .hero-copy {
-          padding-top: 0;
+          padding-top: 1px;
         }
 
         .hero-intro {
-          font-size: clamp(1.5rem, 6vw, 2rem);
+          font-size: clamp(1.25rem, 5.2vw, 1.4rem);
         }
 
         .hero-name {
-          position: relative;
-          top: auto;
-          left: -4px;
-          width: min(100%, 560px);
-          margin-top: 26px;
+          position: absolute;
+          top: 12.4vw;
+          left: 0;
+          width: 100%;
+          margin-top: 0;
+        }
+
+        .hero-name img + img {
+          position: absolute;
+          top: 103.1vw;
+          left: 0;
+          width: 100%;
+          margin-top: 0;
         }
 
         .hero-tagline {
+          position: absolute;
+          top: 134.95vw;
+          left: 0;
+          width: 100%;
           max-width: 420px;
-          margin-top: 24px;
-          font-size: clamp(1.45rem, 5.2vw, 2rem);
+          margin: 0;
+          font-size: clamp(1.15rem, 5.2vw, 1.35rem);
+          line-height: 1.3;
         }
 
         .outline-link {
+          position: absolute;
+          top: 152vw;
+          left: 0;
           min-height: 42px;
-          margin-top: 28px;
+          margin-top: 0;
           border-width: 2px;
           font-size: 1rem;
         }
 
         .hero-portrait {
-          width: 100%;
-          height: min(120vw, 700px);
+          position: absolute;
+          top: 23.65vw;
+          left: 6vw;
+          width: 88vw;
+          height: 93.7vw;
           min-height: 0;
-          margin-top: 46px;
+          margin-top: 0;
           object-position: center 33%;
         }
 
@@ -824,6 +1010,10 @@
 
         .section-heading {
           margin-bottom: 26px;
+        }
+
+        .carousel-controls {
+          display: flex;
         }
 
         .carousel-controls button {
@@ -842,6 +1032,36 @@
         .project-card h3 {
           min-height: 48px;
           margin-top: 20px;
+        }
+
+        .recent-work .project-card {
+          position: static;
+        }
+
+        .recent-work .project-card img {
+          aspect-ratio: 1.315;
+        }
+
+        .recent-work .project-card h3 {
+          position: static;
+          width: fit-content;
+          min-height: 48px;
+          margin: 20px 0 0;
+          padding: 0 18px;
+          background: var(--ink);
+          opacity: 1;
+          transition: background 160ms ease;
+        }
+
+        .recent-work .project-card:hover img,
+        .recent-work .project-card:focus-visible img {
+          filter: brightness(0.86);
+          opacity: 1;
+        }
+
+        .recent-work .project-card:hover h3,
+        .recent-work .project-card:focus-visible h3 {
+          background: #333;
         }
 
         .site-footer {
@@ -877,10 +1097,60 @@
           gap: 36px;
         }
 
+        .work-grid .project-card {
+          position: static;
+        }
+
+        .work-grid .project-card h3 {
+          position: static;
+          display: grid;
+          width: 100%;
+          min-height: 0;
+          margin: 18px 0 0;
+          padding: 0;
+          background: transparent;
+          color: var(--ink);
+          font-size: clamp(1.7rem, 3vw, 2.8rem);
+          font-weight: 600;
+          text-align: left;
+          text-transform: none;
+          opacity: 1;
+        }
+
+        .work-grid .project-card:hover img,
+        .work-grid .project-card:focus-visible img {
+          filter: brightness(0.86);
+          opacity: 1;
+        }
+
         .art-grid,
         .gallery-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 12px;
+        }
+
+        .lightbox {
+          padding: 64px 10px 20px;
+        }
+
+        .lightbox[open] {
+          grid-template-columns: 40px minmax(0, 1fr) 40px;
+          gap: 8px;
+        }
+
+        .lightbox-arrow {
+          width: 38px;
+          height: 38px;
+          font-size: 1.35rem;
+        }
+
+        .lightbox-close {
+          top: 12px;
+          right: 12px;
+        }
+
+        .lightbox-image {
+          max-height: calc(100dvh - 126px);
         }
 
         .inner-page h2 {
@@ -961,7 +1231,13 @@
     <header class="site-header">
       <a class="header-logo" href="#home" aria-label="Morgen Schmidt home">
         <img
-          src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/19ac4a74-6128-4df7-a762-802181262ded/Site-Logo.png?format=500w"
+          class="logo-on-dark"
+          src="assets/m-logo-white.png"
+          alt=""
+        />
+        <img
+          class="logo-on-light"
+          src="assets/m-logo-black.png"
           alt=""
         />
       </a>
@@ -982,7 +1258,7 @@
       <div class="menu-overlay-header">
         <a class="menu-logo" href="#home" aria-label="Morgen Schmidt home">
           <img
-            src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/19ac4a74-6128-4df7-a762-802181262ded/Site-Logo.png?format=500w"
+            src="assets/m-logo-white.png"
             alt=""
           />
         </a>
@@ -1116,20 +1392,62 @@
       <section class="page-view inner-page" data-view="gallery" hidden>
         <h1>Welcome to my gallery</h1>
         <div class="gallery-grid">
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/9ddb4c26-17c8-4eb8-9469-3225934437a5/AED94448-680D-4297-B2B6-D17BD2CB8C4D-6065-0000117417E98FFA.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/382481c4-c72f-45e1-8e82-90dd48897d2d/47D7650E-3BAE-4104-84E3-A932C00CAB39-537-000001166F137B45.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/9b4f128f-361f-4b3f-9a5c-96da7c2bbfbe/IMG_0038.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/b7ab2ee3-7e77-4e0b-8e9c-e23f86f4ec08/392EFD53-96EA-4A58-8B16-DA46984A3969-537-0000011684566861.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/8c5d189b-21fe-4a79-8671-64c2bd20b4b0/IMG_3089.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/2bc11d40-ee3c-454e-8c1c-8b89ab9f71d1/0AF54D67-67DF-4873-BCC0-EECAEA922B8C-537-00000116788F3479.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/1d66d383-de99-45ca-95f2-796d6a28b9ad/C45A94FC-49A4-4CBE-BE5F-3C1A72D188E9-6161-000011C148D5EED8.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/0ec05b07-1188-4465-a5b3-8309ec96fba3/9041171C-CF31-4D2E-9002-1CE36CACF0F9-537-00000116A31E733E.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/49fd66b2-92bd-42b1-a20e-a059247202af/IMG_8965.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/aa7a76ed-3831-4989-a110-13c746c988fc/11FCD9D9-D59C-4BEE-828C-D4EB098409E3-537-000001168E3BF68D.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/8c04e2ba-46cb-4bbe-acc5-a97ccd6181fc/IMG_9389.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/d1cf7097-ac2a-474b-bc48-15c3512d2e5f/IMG_9683.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/e192983e-5b35-4654-b7da-faa7bb62817a/IMG_0043.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
-          <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/4a19d627-c7cb-4469-963f-800d02f496ce/B731A85D-EF69-48FA-A4BF-993A7EC86EA3-537-00000116A806DA19.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/9ddb4c26-17c8-4eb8-9469-3225934437a5/AED94448-680D-4297-B2B6-D17BD2CB8C4D-6065-0000117417E98FFA.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 1</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/382481c4-c72f-45e1-8e82-90dd48897d2d/47D7650E-3BAE-4104-84E3-A932C00CAB39-537-000001166F137B45.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 2</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/9b4f128f-361f-4b3f-9a5c-96da7c2bbfbe/IMG_0038.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 3</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/b7ab2ee3-7e77-4e0b-8e9c-e23f86f4ec08/392EFD53-96EA-4A58-8B16-DA46984A3969-537-0000011684566861.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 4</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/8c5d189b-21fe-4a79-8671-64c2bd20b4b0/IMG_3089.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 5</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/2bc11d40-ee3c-454e-8c1c-8b89ab9f71d1/0AF54D67-67DF-4873-BCC0-EECAEA922B8C-537-00000116788F3479.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 6</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/1d66d383-de99-45ca-95f2-796d6a28b9ad/C45A94FC-49A4-4CBE-BE5F-3C1A72D188E9-6161-000011C148D5EED8.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 7</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/0ec05b07-1188-4465-a5b3-8309ec96fba3/9041171C-CF31-4D2E-9002-1CE36CACF0F9-537-00000116A31E733E.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 8</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/49fd66b2-92bd-42b1-a20e-a059247202af/IMG_8965.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 9</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/aa7a76ed-3831-4989-a110-13c746c988fc/11FCD9D9-D59C-4BEE-828C-D4EB098409E3-537-000001168E3BF68D.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 10</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/8c04e2ba-46cb-4bbe-acc5-a97ccd6181fc/IMG_9389.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 11</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/d1cf7097-ac2a-474b-bc48-15c3512d2e5f/IMG_9683.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 12</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/e192983e-5b35-4654-b7da-faa7bb62817a/IMG_0043.png" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 13</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.squarespace-cdn.com/content/v1/6920e8e32872120660e7baca/4a19d627-c7cb-4469-963f-800d02f496ce/B731A85D-EF69-48FA-A4BF-993A7EC86EA3-537-00000116A806DA19.jpeg" alt="Artwork by Morgen Schmidt" loading="lazy" />
+            <figcaption>Artwork 14</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -1358,6 +1676,32 @@
       </div>
     </footer>
 
+    <dialog class="lightbox" aria-label="Artwork viewer">
+      <button class="lightbox-close" type="button" aria-label="Close artwork">
+        &times;
+      </button>
+      <button
+        class="lightbox-arrow"
+        type="button"
+        data-lightbox-direction="-1"
+        aria-label="Previous artwork"
+      >
+        &larr;
+      </button>
+      <figure class="lightbox-figure">
+        <img class="lightbox-image" alt="" />
+        <figcaption class="lightbox-caption" aria-live="polite"></figcaption>
+      </figure>
+      <button
+        class="lightbox-arrow"
+        type="button"
+        data-lightbox-direction="1"
+        aria-label="Next artwork"
+      >
+        &rarr;
+      </button>
+    </dialog>
+
     <script>
       const menu = document.querySelector(".menu-overlay");
       const menuToggle = document.querySelector(".menu-toggle");
@@ -1365,6 +1709,14 @@
       const views = document.querySelectorAll(".page-view");
       const projectTrack = document.querySelector(".project-track");
       const carouselButtons = document.querySelectorAll("[data-direction]");
+      const artworkImages = Array.from(document.querySelectorAll(".gallery-grid img"));
+      const artworkViewer = document.querySelector(".lightbox");
+      const artworkViewerImage = artworkViewer.querySelector(".lightbox-image");
+      const artworkViewerCaption = artworkViewer.querySelector(".lightbox-caption");
+      const artworkViewerClose = artworkViewer.querySelector(".lightbox-close");
+      const artworkViewerArrows = artworkViewer.querySelectorAll(
+        "[data-lightbox-direction]",
+      );
       const routeTitles = {
         home: "Morgen Schmidt",
         work: "Work — Morgen Schmidt",
@@ -1376,6 +1728,55 @@
         "bottle-opener": "Bottle Opener — Morgen Schmidt",
       };
       let activeSlide = 0;
+      let activeArtwork = 0;
+      let artworkReturnFocus;
+
+      function artworkTitle(image) {
+        return image.closest(".gallery-item").querySelector("figcaption").textContent.trim();
+      }
+
+      function showArtwork(index) {
+        activeArtwork = (index + artworkImages.length) % artworkImages.length;
+        const artwork = artworkImages[activeArtwork];
+        const title = artworkTitle(artwork);
+        artworkViewerImage.src = artwork.currentSrc || artwork.src;
+        artworkViewerImage.alt = artwork.alt;
+        artworkViewerCaption.textContent = title;
+      }
+
+      function openArtwork(index) {
+        artworkReturnFocus = artworkImages[index];
+        showArtwork(index);
+        artworkViewer.showModal();
+        artworkViewerClose.focus();
+      }
+
+      artworkImages.forEach((image, index) => {
+        image.tabIndex = 0;
+        image.setAttribute("role", "button");
+        image.setAttribute("aria-label", `View ${artworkTitle(image)} enlarged`);
+        image.addEventListener("click", () => openArtwork(index));
+        image.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openArtwork(index);
+          }
+        });
+      });
+
+      artworkViewerArrows.forEach((button) => {
+        button.addEventListener("click", () => {
+          showArtwork(activeArtwork + Number(button.dataset.lightboxDirection));
+        });
+      });
+
+      artworkViewerClose.addEventListener("click", () => artworkViewer.close());
+      artworkViewer.addEventListener("click", (event) => {
+        if (event.target === artworkViewer) artworkViewer.close();
+      });
+      artworkViewer.addEventListener("close", () => {
+        artworkReturnFocus?.focus();
+      });
 
       function currentView() {
         const route = window.location.hash.slice(1);
@@ -1410,7 +1811,19 @@
       });
 
       document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && artworkViewer.open) {
+          event.preventDefault();
+          artworkViewer.close();
+        }
         if (event.key === "Escape" && !menu.hidden) setMenuOpen(false);
+        if (artworkViewer.open && event.key === "ArrowLeft") {
+          event.preventDefault();
+          showArtwork(activeArtwork - 1);
+        }
+        if (artworkViewer.open && event.key === "ArrowRight") {
+          event.preventDefault();
+          showArtwork(activeArtwork + 1);
+        }
       });
 
       function moveCarousel(direction) {
